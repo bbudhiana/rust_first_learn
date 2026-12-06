@@ -1,0 +1,112 @@
+rustup check : untuk check apakah rust sudah terinstall benar atau belum
+rustup update : untuk update rust ke yang terbaru
+
+cargo : aplikasi untuk manajemen project di rust, ini bawaan dari rust
+cargo bisa juga disebut package manager
+example : cargo new first_learn
+berisi folder dasar :
+1. folder src : tempat berisi semua kode program rust
+2. file Cargo : file configurasi untuk Cargo
+3. folder target : hasil compilasi program rust
+
+menjalankan code rust : cargo run (sama dengan cargo build)
+
+Untuk distribusi file dengan cargo maka gunakan : cargo build --release
+
+
+#[test]  ===> Attribute disebut juga Decorator or Annotation
+fn hello_test(){
+    
+}
+
+unit test function dijalankan semua : cargo test
+
+unit test function dijalankan spesifik dengan : cargo test nama_test_function -- --exact
+
+unit test function dijalankan jika tidak dicapture :
+cargo test nama_test_function -- --exact --nocapture
+
+VARIABLE
+Menggunakan kata kunci 'let'
+Setelah variabel diisi data, maka tidak bisa variabel itu diubah lagi datanya atau biasa disebut immutable variable
+
+Jika ingin variabel yang bisa diubah datanya maka gunakan : 'let mut' (mutable)
+
+Rust adalah bahasa static typing : setiap membuat variable dengan tipe data tertentu maka tidak bisa diubah menjadi tipe data lainnya.
+
+Shadowing
+di rust bisa membuat variable dengan nama yang sama, namun variable sebelumnya akan tertutup
+
+Tipe Data
+- Scalar : single value (nilai tunggal) misal integer, float, boolean, dan char
+- Compound : beberapa value (bisa lebih dari satu) : tuple dan array
+
+Scalar 
+- Integer : tipe data number yaitu bilangan bulat
+  8-bit yaitu i8 dan u8 sampai 128-bit yaitu i128 dan u128, default i32
+- Float : tipe data number dalam decimal
+  32-bit yaitu f32 dan 64-bit yaitu f64 (default)
+- Boolean : tipe data bernilai true or false
+- Char : tipe data karakter
+
+Other tipe data :
+- Usize : tipe data integer yang panjangnya mengikuti platform OS
+  bisa 32bit atau 64bit : isize dan usize (unsigned)
+
+Compound
+- Tuple : Kumpulan beberapa data yang bisa berbeda tipe data
+- Array : kumpulan beberapa data yang harus tipe datanya sama
+
+Konversi Tipe Data
+- Rust bisa konversi tipe data dari Number Kecil ke Number Besar
+- Konversi tipe data dari Number besar ke Number kecil akan Integer Overflow
+- Konversi gunakan kata kunci 'as'
+
+Numberic Operator
+- +,-,/,*, dan % (modulo)
+- += , -=, *=, /=
+
+
+OPERATOR PERBANDINGAN
+- >, <, >=, <=, ==
+
+OPERATOR BOOLEAN 
+- &&, ||, !
+
+Tipe Data Char
+- Tipe data karakter
+- Menggunakan petik satu
+
+COMPOUNT
+1. Tuple
+- tipe data kumpulan lebih dari satu tipe data
+- jumlah data di Tuple sudah final, tidak bisa berkurang atau bertambah
+- Menggunakan () tanda kurung
+
+2. Unit
+- Unit adalah Tuple tanpa nilai apapun, ditulis ()
+- Biasanya Unit untuk fungsi-fungsi yang tidak butuh hasil data apapun
+
+3. Array
+- tipe data yang berisi kumpulan data, namun hanya bisa satu tipe data
+- Menggunakan [] tanda kurung kotak
+- Jumlah array di rust harus FIX, tidak bisa bertambah/berkurang
+- panjang array array.len()
+
+4. two dimensional array
+-  array yang berisi array
+
+5. Constant
+- merupakan variabel immutable
+- menggunakan kata kunci const 
+- beda const dan let adalah const tidak punya mutable selain itu nilainya
+  harus dideklarasikan ketika program dibuat (bukan dijalankan)
+- nilai constant tidak bisa dari hasil kalkulas niali lainnya
+- contant WAJIB disebutkan tipe datanya secara eksplisit
+- nama const di Rust WAJIB huruf besar dan pemisah (_)
+
+VARIABLE SCOPE
+- Mendefinisikan area dimana variabel bisa digunakan
+- Variabel bisa digunakan dalam scope definis variabel dan juga inner scope
+- Variabel TIDAK bisa digunakan di outer scope
+
