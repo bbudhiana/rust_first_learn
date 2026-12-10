@@ -110,3 +110,159 @@ VARIABLE SCOPE
 - Variabel bisa digunakan dalam scope definis variabel dan juga inner scope
 - Variabel TIDAK bisa digunakan di outer scope
 
+
+MEMORY MANAJEMEN 
+
+Garbage Collection
+- merupakan fitur yang banyak digunakan bahasa program untuk kelola MEMORY
+  yaitu golang dan java
+- Secara berkala GC akan pantau data yang sudah tidak digunakan dan hapus
+  secara otomatis
+- Bahasa program tanpa GC semisal C/C++ menggunakan Manajemen Memory (MM)
+- Tanpa GC kita harus alokasi data secara manual di memory, begitu ketika
+  tidak butuh maka harus hapus dari memory
+- Rust pendekatannya beda : Tidak menggunakan GC namun tidak juga gunakan MM 
+
+RUST MEMORY MANAGEMENT
+- Rust bagi data di memory dalam 2 bagian : Stack dan Heap
+- Stack : bagian dimana data disimpan dalam struktur data tumpukan, Last In First Out.
+  Semua data di Stack harus sifatnya Fixed Size (ukurannya pasti)
+- Headp : tempat simpan data dimana untuk menyimpannya kita perlu request,
+  lalu dalam Heap itu ada Memory Allocator untuk mencari area kosong dan simpan data
+  ke area itu. Setelah itu kita diberi pointer (petunjuk) ke lokasi itu di Heap.
+- Pointer dari Heap sifatnya fix sized, karena itu disimpan dalam stack.
+
+DROP FUNCTION 
+- saat variabel keluar dari scopenya, itu artinya tidak bisa diakses lagi, Secara
+  otomatis Rust akan panggil Drop function
+- Drop function adalah fungsi untuk hapus data sehingga dibersihkan dari Heap
+- Dan Jika Rust function sudah selesai dieksekusi, maka function() akan juga dihapus
+  dari Stack Frame 
+- Itulah makanya Rust tidak butuh GC (hapus berkala) dan MM  (hapus manual)
+
+STRING
+$str dan String 
+- Rust punya tipe data fixed size yaitu &str (string slice) dan yang bisa
+  berkembang ukurannya yaitu String
+- &str karena ukurannya fixed size maka disimpan di Stack
+- String karena ukurannya dinamik maka disimpan di Heap 
+
+Immutable String 
+- ukuran &str adalah fixed size, maka operasi &str adalah tipe data yang immutable
+  artinya isi data &str tidak bisa diubah 
+- ketika buat variabel mutable, dan mengubah data &str sebenarnya yang
+  dilakukan adalah mengganti isi variabel, buka isi dari &str
+- &str punya banyak method yang dapat digunakan manipuasi &str nya,
+  NAMUN akan menghasilkan &str baru
+- beberapa method dari &str akan kembalikan data String bukan &str
+
+String
+- Merupakan tipe data text UTF-8 dan bisa berkembang ukurannya
+- Ketika dibuat immutable variabel maka String tidak bisa berkembang namun tetap disimpan Heap 
+- Ketika dibuat mutable maka String bisa berkembang di Heap 
+- String juga punya method/function untuk manipulasi data, namun  ada method yang
+  digunakan untuk ubah data sendiri, ada method yang mengubah ke bentuk baru, tanpa
+  modifikasi data aslinya.
+
+
+OWNERSHIP
+- Rust menggunakan Ownership untuk lakukan data management di memory
+- Ownership adalah salah satu fitur unik di Rust yang jarang ada di bahasa program lainnya
+- Ownership wajib dimengerti karena berdampak ke hampir semua fitur di Rust
+- Ownership adalah fitur yang digunakan Rust untuk jadi Rust Bahasa Program yang aman
+  dalam mengelola data di memory, tanpa harus adanya fitur GC dan MM.
+- Karena Ownership adalah konsep baru untuk banyak programmer, maka perlu waktu untuk paham
+
+OwnershipRules 
+1. setiap value di Rust HARUS punya owner (variable pemilik value)
+2. dalam satu waktu, HANYA boleh ada satu OWNER 
+3. ketika owner keluar scope, value akan dihapus
+
+Data Copy - Stack
+- sesuai aturan di Ownership rules, setiap value HARUS dimiliki oleh satu Owner dalam satu waktu
+- Ketika berinteraksi dengan data, maka data akan dimiliki HANYA satu owner
+- Semua data yang sifatnya fixed size (simpan dalam stack), maka hasilnya adalah data yang akan
+  dicopy, sehingga variabel baru (owner baru) akan punya data hasil copy dari variabel lama (owner lama)
+- Maka : Tiap data akan selalu dimiliki oleh SATU Owner pada SATU waktu
+
+Ownership Movement - Heap
+- Data copy tidak berlaku untuk tipe data yang disimpan di Heap
+- Seperti aturan di Ownership, Dalam 1 waktu, value hanya punya 1 owner
+- Maka ketika kita buat variabel baru (owner baru) dari variable lama (owner lama),
+  maka yang terjadi BUKAN COPY, melainkan TRANSFER OWNERSHIP dar owner lama ke owner baru.
+- Setelah proses transfer selesai, maka owner lama akan dianggap tidak valid lagi
+
+Clone 
+- data di Stack akan di Copy, data di Head akan dipindah ownershipnya
+- Jika ingin lakukan Copy data di Heap, maka gunakan Clone
+- Clone adalah membuat data tiruan yang sama dengan data aslinya
+- String punya method clone() untuk hal ini
+- Saat panggil method clone() maka method ini akan copy data String menjadi String baru
+- SEMUA tipe data yang disimpan di Heap pada Rust, punya method clone()
+
+
+IF EXPRESSION
+if value >=8 {
+    pringln!("Good");
+} else {
+  println!('not good);
+}
+
+LOOP
+- perintah di Rust untuk perulangan terus-menerus samapai diperintah berhenti
+- untuk menghentikan perulangan, gunakan perintah 'break'
+- ada juga 'continue' yaitu hentikan perulangan saat ini dan LANJUTKAN ke perulangan berikut
+
+Loop Label
+- Sering kita buat loop dalam loop, ketika ingin hentikan loop paling atas dari loop yang dalam
+  hal ini TIDAK BISA dilakukan
+- Karenanya ada fitur 'label' dimana kita bisa beri nama pada Loop
+- Dengan memberi label pada Loop maka kita bisa hentikan Loop yang ingin dihentikan
+  dengan cara menyebut nama loop nya 
+- 'outer: loop - nama label dimulai dengan petik satu "'"
+
+While Loop
+- Jenis perulangan dimana punya kondisi
+- Jika kondisi terpenuhi maka perulangan dilakukan
+- Jika tidak terpenuhi maka perulangan dihentikan
+- Mirip seperti Loop, bisa dihentikan dengan 'break' dan 'continue'
+- while kondisi <= 10 {
+     ...
+  }
+
+Iterasi Array
+- Ketika menggunakan Array, biasanya kita mengambil seluruh data dari pertama sampa terakhir
+- Kita gunakan While Loop dan buatkan variabel untuk akses index nya
+  while index < array.len() {
+    println!("value {}", array[index]);
+    index +=1;
+  }
+- For Loop
+  for value in array {
+    println!("Value {}", value);
+  }
+
+RANGE (jangkauan)
+- salah satu tipe data di RUST ada namanya RANGE
+- Range itu adalah jarak antara start dan end
+- Range adalah tipe data Collection seperti array, sehingga dapat dimanfaatkan sebagai for loop
+- Data range dimulai dari start dan diakhiri sebelum end (exclusive - tidak akan diambil)
+
+RANGE INCLUSIVE
+- Selain Range exclusive, juga ada Range INCLUSIVE
+- Implementasi tentu berbeda dengan Range sebelumnya
+- Tipe data di 'end' nya akan diambil
+- menggunakan ..= misal 0..=5
+
+
+FUNCTION
+- Kumpulan kode yang punya nama dan kegunaannya adalah agar bisa dipanggil
+- Main Function adalah fungsi yang dipanggil ketika aplikasi berjalan
+- Function menggunakan kata kunci 'fn' dan diikuti nama function
+- Tradisi di Rust, nama function menggunakan snake_case
+- untuk panggil function, cukup panggil nama functionnya diikuti dengan '()'
+- Dalam function bisa ditambahkan parameter, yaitu variable yang menjadi bagian definis function
+- Ketika ada paramenter, maka wajib memberi value untuk parameter itu ketika function dipanggil
+- beberapa orang memahami parameter menggunakan argumen
+- Parameter pada function bisa lebih dari satu dan tiap paramater bisa gunakan tipe data apapun
+
